@@ -4,9 +4,9 @@ For example, let's say Alisia runs a personal site for herself to show off her o
 
 Alisia's friend Bob is also looking to host his personal site. He likes building frontend apps, but doesn't want to mess around with configuring a service for his API, so he asks Alisia if she can host him on the Resumis instance she's been talking about.
 
-Alisia's personal site runs at `www.alisia.tld`. Bob's site is `www.bobloblaw.tld`. Alisia decides to set resumis up at `alisia.tld`. Alisia sets up her first Resumis user `alisia@alisia.tld` for the domain `alisia.tld` and the subdomain `www`. Alisia decides she's going to do some NGINX configuration work to allow both her frontend site and Resumis to be accessible from `www.alisia.tld`, since she knows the paths won't overlap between the two.
+Alisia's personal site runs at `www.alisia.tld`. Bob's site is `www.bobloblaw.tld`. Alisia decides to set resumis up at `alisia.tld`. Alisia sets up her first Resumis user `alisia@alisia.tld` for the subdomain `www`. Alisia decides she's going to do some NGINX configuration work to allow both her frontend site and Resumis to be accessible from `www.alisia.tld`, since she knows the paths won't overlap between the two.
 
-Bob, on the other hand has decided he's going to run his instance at `admin.bobloblaw.tld`. He sets up his Resumis user `bob@bobloblaw.tld` for the domain `admin.bobloblaw.tld` and sets his subdomain for `bob`. Bob can now access his Resumis endpoints at `admin.boboloblaw.tld` and `bob.alisia.tld`.
+Bob, on the other hand has decided he's going to point `admin.bobloblaw.tld` at Alisia's Resumis instance. He sets up his Resumis user `bob@bobloblaw.tld` for the domain `admin.bobloblaw.tld` and sets his subdomain for `bob`. Bob can now access his Resumis endpoints at `admin.boboloblaw.tld` and `bob.alisia.tld`.
 
 Here's where the configuration stands:
 
