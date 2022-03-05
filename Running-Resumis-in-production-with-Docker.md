@@ -1,3 +1,4 @@
+
 Resumis is [setup on Docker Hub as an automated build](https://hub.docker.com/r/maxfierke/resumis/), so every push to `master` will generate a new image. `maxfierke/resumis:latest` will point to the latest master. Once Resumis `v1.0` is released, there will be tagged versions as well, and `latest` will switch to pointing to the latest tagged release.
 
 `docker-compose` is the recommend way to get resumis up and running on Docker.
@@ -43,6 +44,8 @@ services:
       - backend
     ports:
       - "5432:5432"
+    environment:
+      - POSTGRES_PASSWORD=password
     restart: always
     volumes:
       - db:/var/lib/postgresql/data
@@ -56,6 +59,24 @@ services:
 volumes:
   db:
   redis:
+```
+
+Also a dotenv file is needed, for example:
+`.env`
+```
+SECRET_KEY_BASE=<secret_key_base>
+RESUMIS_DEVISE_SECRET=<resumis_devise_secret>
+RESUMIS_MAIL_SENDER=RESUMIS_MAIL_SENDER
+RESUMIS_CANONICAL_HOST=localhost
+DATABASE_URL="postgres://postgres:password@db/resumis_db"
+REDIS_URL="redis://redis:6379/1"
+```
+Please note the supplied database `password` string should be equal to the one provided as `POSTGRES_PASSWORD` value in `docker-compose.yml` file.
+
+And then run the following steps to initialize:
+```
+docker-compose run api rake db:create db:migrate
+docker-compose run api rake resumis:useradd
 ```
 
 If you're building a frontend application which uses the Resumis API and you'd like to Dockerize this, you might add another service with your build Docker image:
