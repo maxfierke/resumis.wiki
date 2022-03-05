@@ -1,4 +1,3 @@
-
 Resumis is [setup on Docker Hub as an automated build](https://hub.docker.com/r/maxfierke/resumis/), so every push to `master` will generate a new image. `maxfierke/resumis:latest` will point to the latest master. Once Resumis `v1.0` is released, there will be tagged versions as well, and `latest` will switch to pointing to the latest tagged release.
 
 `docker-compose` is the recommend way to get resumis up and running on Docker.
