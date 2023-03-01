@@ -10,7 +10,7 @@ Below is an example compose file for spinning up the Resumis API, sidekiq, Postg
 
 `docker-compose.yml`
 ```
-version: '3.2'
+version: '3.8'
 networks:
   frontend:
   backend:
@@ -38,7 +38,7 @@ services:
       - backend
     restart: always
   db:
-    image: postgres:9.6-alpine
+    image: postgres:14-alpine
     networks:
       - backend
     ports:
@@ -49,7 +49,7 @@ services:
     volumes:
       - db:/var/lib/postgresql/data
   redis:
-    image: redis:alpine
+    image: redis:6.2-alpine
     networks:
       - backend
     restart: always
@@ -116,14 +116,19 @@ server {
   ssl_certificate /path/to/your/tls/cert_with_full_chain.pem;
   ssl_certificate_key /path/to/your/tls/private_key.pem;
 
-  ssl_prefer_server_ciphers on;
-  ssl_ciphers 'ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-SHA:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-RSA-AES128-SHA:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:DHE-RSA-AES256-SHA:AES128-GCM-SHA256:AES256-GCM-SHA384:AES128-SHA256:AES256-SHA256:AES128-SHA:AES256-SHA:AES:CAMELLIA:DES-CBC3-SHA:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!MD5:!PSK:!aECDH:!EDH-DSS-DES-CBC3-SHA:!EDH-RSA-DES-CBC3-SHA:!KRB5-DES-CBC3-SHA';
-  ssl_dhparam /etc/nginx/ssl/dhparam.pem;
+  # based on Mozilla Guideline v5.6, nginx 1.17.7, OpenSSL 1.1.1k, intermediate configuration
+  # https://ssl-config.mozilla.org/#server=nginx&version=1.17.7&config=intermediate&openssl=1.1.1k&guideline=5.6
+  # generated 2023-03-01
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384;
+  ssl_prefer_server_ciphers off;
+
+  ssl_dhparam /path/to/your/dhparam.pem;
+
   ssl_stapling on;
   ssl_stapling_verify on;
   resolver 8.8.8.8 208.67.222.222 valid=300s;
   resolver_timeout 5s;
-  ssl_protocols  TLSv1 TLSv1.1 TLSv1.2;
 
   client_max_body_size 32M;
   keepalive_timeout 60;
